@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>iCost 截图记账 · 共享版配置表</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173936;background:#f4f6f3;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1130px;margin:auto;padding:34px 24px}header,.line,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:24px}
+.brand{display:flex;gap:14px;align-items:center}svg{width:52px;height:52px;flex:none}
+h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.6px;line-height:1.4}h2{font-size:18px}
+p,small,footer{color:#576f6a;font-size:14px}p{margin:6px 0 14px}small{display:block}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;align-items:start;gap:22px}
+section,aside{background:white;border-radius:20px;border:1px solid #dde5df;padding:23px;min-width:0}
+section+section{margin-top:16px}aside{position:sticky;top:16px;border-top:4px solid #087768;box-shadow:0 8px 25px #17393607}
+b{font-weight:650}h2 span{display:inline-block;color:#087768;font:600 14px ui-monospace,monospace;background:#e4f4ed;padding:5px 7px;border-radius:8px;margin-right:9px;vertical-align:2px}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:10px;border:1px solid #cbd9d3;padding:10px 12px;background:white;min-width:0}
+input,textarea,select{width:100%}input::placeholder,textarea::placeholder{color:#81918c}
+button{cursor:pointer;font-weight:580;color:#086e60;background:#e6f5ef;border:1px solid transparent;font-size:14px;line-height:1.25;flex:none}
+button:hover{background:#d6eee6}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #72c0ab;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:9px;align-items:center;margin-bottom:10px}
+.grid input,.grid select{padding:9px 10px}.labels{font-size:13px;color:#47635d;margin:18px 0 6px}
+.remove{border-radius:50%;font-size:20px;padding:5px 0;color:#607771;background:#f5f7f6}.remove:hover{color:#ae4b38;background:#fff1ed}
+.shop{grid-template-columns:minmax(0,1fr) 36px}.shop .remove{grid-area:1/2}
+details{border-top:1px solid #e6ede9;padding:12px 0 0;margin-top:14px}summary{font-weight:580;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;margin:14px 0}input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:#087768;margin:3px 0}
+.pair{margin:16px 0 7px}.pair button{background:#087768;color:white;padding:8px 15px}.pair button:hover{background:#096759}
+textarea{background:#f5f8f6;border-color:#e0e9e4;resize:vertical;display:block;line-height:1.65;font-size:14px;min-height:46px;white-space:pre}
+#status{margin-top:16px;padding:12px 14px;border-radius:10px;background:#eff6f2;font-size:14px;white-space:pre-line}
+#status.error{color:#93351d;background:#fff1e9}
+footer{margin-top:22px;text-align:center}.tag{font-size:12px;color:#54706a;font-weight:500}
+#more button{margin:3px 6px 6px 0}#more .grid .remove{margin:0}.block{margin-top:10px}.block:empty{display:none}
+noscript{color:#a13321}article{min-width:0}
+@media(max-width:800px){main{max-width:640px;padding:20px 14px}.layout{display:block}aside{position:static;margin-top:16px}section,aside{padding:17px}h1{font-size:22px}header{flex-wrap:wrap;gap:10px;margin-bottom:14px}header button{margin-left:auto}.grid{gap:6px}.grid input,select{font-size:16px}.grid input{padding:9px 7px}svg{width:42px;height:42px}.brand{gap:10px}h2{font-size:17px}.labels{font-size:12px}.grid:not(.labels){margin-bottom:12px}}
+@media(max-width:520px){
+#accounts .grid,.grid.labels{grid-template-columns:minmax(0,1.52fr) minmax(0,1fr) 30px}
+#accounts input{font-size:14px;padding:10px 5px}#accounts .remove{font-size:18px;padding:3px 0}
+}
+</style>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="15" fill="#0b7667"/><path d="M15 12h22v29l-5.5-4-5.5 4-5.5-4-5.5 4z" fill="#fff"/><path d="M21 18l5 6 5-6m-10 7h10m-10 4h10m-5-5v9" stroke="#0b7667" stroke-width="2" stroke-linecap="round"/></svg><div><h1>截图记账配置表</h1><small>iCost · 共享版 v14.4.1</small></div></div><button id="example">查看填写示例</button></header>
+<noscript>当前预览无法运行配置表。请在电脑浏览器打开，或按使用说明直接填写快捷指令。</noscript>
+<div class="layout"><article>
+<section><h2><span>01</span>账本名</h2><p>填写 iCost 里已有的账本全名，标点和空格也要一致。</p>
+<input id="book" placeholder="例如，家庭账本" aria-label="账本名" autocomplete="off"></section>
+<section><div class="line"><h2><span>02</span>个人账户</h2><button id="add">＋ 添加账户</button></div>
+<p>每行一个账户。左边填付款方式，右边填 iCost 账户名，同名可留空。</p>
+<div class="grid labels"><b>付款方式</b><b>我的账户名</b></div><div id="accounts"></div>
+<small>同类卡片可在左边加尾号，如「信用卡4321」。只填后四位。账户名用于预览和重复提醒，付款账户仍在 iCost 中确认。</small></section>
+<section><h2><span>03</span>其他设置 <i class="tag">选填</i></h2>
+<label><input type="checkbox" id="preview"><div><b>只预览，不记账</b><small>首次可勾选试跑。正式使用前，从第三个文本删掉「预览」这一行。</small></div></label>
+<label><input type="checkbox" id="off"><div><b>关闭短备注</b><small>不向 iCost 传入快捷指令生成的商户备注。</small></div></label>
+<details id="more"><summary>分类、商户和常用账户</summary>
+<p>分类只改建议名称。商户匹配时可带出短备注。账单缺少付款线索时，才按短备注提示常用账户。</p>
+<div id="groups"></div></details></section>
+</article>
+<aside><h2>复制到快捷指令</h2><p>打开 .shortcut 文件，将下面三段依次粘贴到对应的设置框。只填账本也能使用。</p>
+<div class="pair"><b>① 账本名</b><button data-copy="first">复制</button></div><textarea readonly rows="1" id="first" aria-label="账本名结果" placeholder="请先填写账本名"></textarea>
+<div class="pair"><b>② 个人账户</b><button data-copy="second">复制</button></div><textarea readonly rows="4" id="second" aria-label="账户结果">默认</textarea>
+<div class="pair"><b>③ 其他设置</b><button data-copy="third">复制</button></div><textarea readonly rows="3" id="third" aria-label="设置结果">默认</textarea>
+<div role="status" id="status">请先填写账本名。</div>
+<p style="margin:16px 0 0">已添加快捷指令？点卡片上的「…」，修改开头三个「文本」即可。以后新增账户，只改第二个。</p>
+</aside></div>
+<footer>离线生成 · 本页不上传或保存填写内容 · 分享时请发送原始压缩包</footer>
+</main>
+<script>
+const cats=["健康医疗 › 药店买药", "出行交通 › ETC", "出行交通 › 保养修车", "出行交通 › 停车费", "出行交通 › 充电费", "出行交通 › 公交地铁", "出行交通 › 加油费", "出行交通 › 差旅住宿", "出行交通 › 打车租车", "出行交通 › 火车", "出行交通 › 飞机", "固定支出 › 会员服务", "固定支出 › 党费工会", "固定支出 › 快递寄件", "固定支出 › 水费", "固定支出 › 燃气费", "固定支出 › 物业费", "固定支出 › 电费", "固定支出 › 话费宽带", "固定支出 › 软件与AI", "日用品 › 办公用品", "日用品 › 数码电器", "日用品 › 日常家居", "日用品 › 服饰鞋帽", "日用品 › 洗护清洁", "日用品 › 理发美容", "日用品 › 车载用品", "社交娱乐 › 电影唱歌", "社交娱乐 › 运动健身", "食品餐饮 › 三餐", "食品餐饮 › 休闲零食", "食品餐饮 › 咖啡茶饮", "食品餐饮 › 水果", "食品餐饮 › 烘焙甜点"], el=id=>document.getElementById(id), fields={
+ '账户':['付款方式','我的账户名'],'分类':['原子类','自定义分类名'],'商户':['商户名','分类路径','短备注'],'常用':['短备注','常用账户名']};
+const holders={'账户':['如 零钱','如 微信钱包'],'商户':['如 晴天咖啡','','如 下午茶'],'分类':['','如 饮品'],'常用':['如 下午茶','如 钱包']};
+const dest=k=>k==='账户'?el('accounts'):el(k);
+function row(k,values=[],focus=true){
+ const box=document.createElement('div');box.className='grid'+(k==='商户'?' shop':'');box.dataset.kind=k;
+ fields[k].forEach((label,i)=>{
+ const list=label==='原子类'||label==='分类路径',f=document.createElement(list?'select':'input');
+ f.setAttribute('aria-label',label);
+ if(list){f.add(new Option('选择'+label,''));cats.forEach(path=>f.add(new Option(path,label==='原子类'?path.split(' › ')[1]:path)))}
+ else {f.placeholder=holders[k][i];f.autocomplete='off'}
+ f.value=values[i]||'';box.append(f)});
+ const del=document.createElement('button');del.textContent='×';del.className='remove';del.setAttribute('aria-label','移除此行'+k);
+ del.onclick=()=>{box.remove();update()};box.append(del);dest(k).append(box);if(focus)box.firstChild.focus();update()
+}
+for(const k of ['分类','商户','常用']){
+ const t=document.createElement('button'),d=document.createElement('div');t.textContent='＋ '+k+(k==='常用'?'账户':'');d.id=k;d.className='block';
+ t.onclick=()=>row(k);el('groups').append(t,d)
+}
+el('add').onclick=()=>row('账户');
+function status(s,err=false){el('status').textContent=s;el('status').className=err?'error':''}
+function update(){
+ const book=el('book').value.trim(),out=[],rules=[],seen=new Set(),errors=[],counts={};
+ if(!book||book==='填写已有账本名'||[...book].length>50||/[\x00-\x1f]/.test(book))errors.push('请填写已有的账本名，最多 50 个字。');
+ if(el('preview').checked)rules.push('预览');if(el('off').checked)rules.push('关闭备注');
+ document.querySelectorAll('[data-kind]').forEach(r=>{
+ const k=r.dataset.kind,vals=[...r.querySelectorAll('input,select')].map(f=>f.value.trim());
+ const n=counts[k]=(counts[k]||0)+1,err=s=>errors.push(k+'第 '+n+' 行，'+s);
+ if(k==='账户')r.querySelectorAll('input')[1].placeholder=vals[0]?'同名可留空':'如 钱包';
+ if(!vals.some(Boolean))return;
+ let [a,b,c]=vals;
+ if(vals.some(v=>/[|｜;；\x00-\x1f]|\d{12}/.test(v)||[...v].length>40))return err('请勿填写长卡号、分号、竖线或超过 40 字的名称。');
+ if(k==='账户'){
+ a=a.replace(/^(微信支付|支付宝支付|支付宝|云闪付)\s*[-—·－]\s*/,'').replace(/卡尾号|尾号|尾数|[\s()（）＊*•·:：>＞›]/g,'');
+ if(!/^[一-龥A-Za-z][一-龥A-Za-z0-9]{0,35}$/.test(a)||a==='默认'||/[=＝]/.test(b)||/\d{5}/.test(a)||/\d{5}/.test(b))return err('请填写付款方式，卡号只用尾号四位。账户名不能含等号。');
+ }else if(vals.some(v=>!v))return err('请补全这一行，或移除空缺项。');
+ const id=k+'|'+a.toLowerCase();if(seen.has(id))return err('已有相同的匹配项，请修改或删除。');seen.add(id);
+ if(k==='账户'){out.push(!b||a===b?a:a+' = '+b);return}
+ if(k==='商户'&&(!/^[\u3400-\u9fffA-Za-z0-9 ]{2,30}$/.test(a)||/^[0-9 ]+$/.test(a)||/\d{4}/.test(a)))return err('商户名用 2–30 个汉字、字母、空格或数字，不可全为数字或含连续四位数字。');
+ const note=k==='商户'?c:k==='常用'?a:null;
+ if(note&&(!/^[\u3400-\u9fffA-Za-z0-9 ]{2,18}$/.test(note)||/\d{4}/.test(note)))return err('短备注用 2–18 个汉字、字母、空格或数字，不含连续四位数字。');
+ rules.push([k,...vals].join('|'))
+ });
+ const second=out.join('\n')||'默认',third=rules.join('\n')||'默认';
+ if([...out.map(s=>'账户|'+(s.includes(' = ')?s.replace(' = ','|'):s+'|'+s)).join('\n')+'\n'+third].length>3998)errors.push('设置过长，请减少规则。');
+ el('first').value=book;el('second').value=second;el('third').value=third;
+ document.querySelectorAll('[data-copy]').forEach(b=>b.disabled=!!errors.length);
+ status(errors.length?errors.join('\n'):'已配置 '+out.length+' 个账户。'+(el('preview').checked?'当前只预览，不会提交。':'正常记账模式。请核对账本名称后复制。'),!!errors.length)
+}
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{
+ const area=el(btn.dataset.copy);area.focus();area.select();
+ try{await navigator.clipboard.writeText(area.value)}catch{
+ let ok=false;try{ok=document.execCommand('copy')}catch{}if(!ok){status('内容已选中，请手动复制。');return}}
+ status('已复制'+area.getAttribute('aria-label').replace('结果','')+'。请粘贴到对应的设置框。')
+});
+let demo=false;
+el('example').onclick=()=>{
+ if([...document.querySelectorAll('input,select')].some(f=>f.type==='checkbox'?f.checked:f.value)&&!confirm('这会替换当前填写的内容，继续吗？'))return;
+ demo=!demo;el('example').textContent=demo?'清空示例':'查看填写示例';el('book').value=demo?'家庭账本':'';
+ for(const k of Object.keys(fields))dest(k).replaceChildren();
+ el('preview').checked=demo;el('off').checked=false;
+ if(demo){row('账户',['零钱','微信钱包'],false);row('账户',['余额宝'],false);row('账户',['招商银行信用卡4321','旅行卡'],false)}
+ else row('账户',[],false);update()
+};
+document.addEventListener('input',update);document.addEventListener('change',update);row('账户',[],false);
+</script></html>

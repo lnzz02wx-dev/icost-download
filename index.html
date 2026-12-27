@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8fc">
+<title>iCost 截图记账 · 快捷指令备用站</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#211d39;--violet:#613ee8;--muted:#605e74;--line:#e5e4ed}
+body{margin:0;background:#f8f8fc;color:var(--ink);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main,header,footer{width:min(980px,92%);margin:auto}
+header,footer,.brand,button,.btn,.links{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;padding:25px 0}
+.brand{font-weight:750;font-size:1.09rem}
+a{color:var(--violet);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button,.btn{cursor:pointer;border:1px solid var(--line);font:inherit;background:white;border-radius:13px;padding:11px 19px;font-weight:600;color:var(--ink);justify-content:center}
+button:hover,.btn:hover{border-color:#a99bff;text-decoration:none}
+header button{padding:8px 14px;font-size:.93rem}
+.hero{background:#edeaff;border:1px solid #ddd8fb;border-radius:30px;padding:48px 5%;position:relative;overflow:hidden;isolation:isolate}
+.art{position:absolute;right:1%;width:38%;top:50%;transform:translateY(-50%);z-index:-1}
+.tag{display:inline-block;font-weight:650;font-size:.9rem;color:#5737bc;background:#ffffffc9;border-radius:30px;padding:4px 13px}
+h1{font-size:clamp(2.1rem,5vw,3.55rem);line-height:1.18;letter-spacing:-.045em;margin:20px 0 12px}
+p{color:var(--muted);margin:0}
+.hero p{max-width:57%;font-size:1.08rem}
+.links{margin:26px 0 12px;flex-wrap:wrap}
+.btn{font-size:1rem}
+.primary{background:var(--violet);color:white;border-color:transparent;box-shadow:0 5px 12px #4825b32b}
+.primary:hover{background:#4c2acb}
+small,footer{font-size:.89rem;color:var(--muted)}
+h2{font-size:1.32rem;margin:0 0 17px}
+section{margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article,.box{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}
+h3{margin:0 0 9px;font-size:1.08rem}
+b{display:inline-grid;place-items:center;width:28px;height:28px;background:#efecff;color:#5c3cdf;border-radius:9px;margin-right:9px;font-size:.93rem}
+.box{padding:0 22px}
+summary{cursor:pointer;font-weight:600;list-style:none;padding:17px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{float:right;content:'＋';color:var(--violet)}
+details[open]>summary:after{content:'−'}
+details+details{border-top:1px solid var(--line)}
+details p{padding-bottom:18px}
+footer{margin:20px auto;flex-wrap:wrap}
+dialog{border:none;border-radius:22px;text-align:center;padding:28px;width:min(360px,92%);color:inherit}
+dialog::backdrop{background:#211d3977}
+dialog img{width:83%;display:block;margin:8px auto 20px}
+dialog button{width:100%;margin-bottom:12px}
+:focus-visible{outline:3px solid #865aff;outline-offset:3px}
+@media(max-width:760px){
+header{padding:16px 0}.hero{padding:26px 21px;border-radius:23px}
+.steps{grid-template-columns:1fr;gap:10px}article{padding:17px 19px}
+.art{width:31%;top:22px;right:0;transform:none}
+h1{font-size:clamp(1.65rem,6.55vw,2.4rem);margin:16px 0 23px}
+.hero p{max-width:none;font-size:1rem}.links{margin-top:20px}.btn{flex:1 1 auto;padding:11px 12px}
+section{margin-top:25px}.brand{font-size:1rem;gap:7px}header button{padding:8px 11px}
+}
+@media(max-width:425px){.btn{width:100%}.art{width:28%;top:25px}.hero{padding:24px 17px}h1{font-size:6.35vw}small{display:block}}
+.feedback{display:flex;align-items:center;gap:16px;padding:18px 22px;margin-top:20px;border:1px solid #ded8fb;border-radius:20px;background:#fff;color:var(--ink)}
+.feedback:hover{text-decoration:none;border-color:#9983ec}.feedback strong{font-size:1.1rem}.feedback span{flex:1}.feedback small{display:block}
+.feedback svg{flex:none}.feedback em{color:var(--violet);font-style:normal;font-weight:600}
+@media(max-width:520px){.feedback{padding:15px;gap:10px}.feedback em{font-size:.9rem}.feedback svg{width:32px}.feedback small{font-size:.84rem}}
+
+#install{display:grid;gap:10px;max-width:59%;margin-top:22px}
+.edition{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#ffffffeb;border:1px solid #ddd7f9;border-radius:16px}
+.edition span{flex:1}.edition small{display:block;font-size:.87rem}.edition .btn{font-size:.96rem;padding:9px 16px;flex:none}
+.hero{padding-block:34px}.hero>small{display:block;max-width:60%}
+.hero p{font-size:1rem}.entrylinks{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}.entrylinks .btn{color:#5634d7}
+.box p{overflow-wrap:anywhere}.box a{display:inline-block;padding-block:5px}
+@media(max-width:760px){#install,.hero>small{max-width:none}.hero{padding-block:24px}.edition{padding:12px}.edition .btn{width:auto;min-height:44px;padding:8px 14px}.art{top:8px;width:min(28%,126px)}.entrylinks .btn{width:auto;flex:1;padding:11px 7px;min-width:78px}}
+@media(max-width:360px){.art{width:25%}.edition{gap:6px}.edition .btn{padding:8px 11px}}
+</style>
+<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#613ee8"/><path d="M8 14V9h6m8 0h6v5m0 8v5h-6m-8 0H8v-5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M13 18l4 4 7-8" fill="none" stroke="#c9ff91" stroke-width="3" stroke-linecap="round"/></svg>快捷指令备用站</div>
+<button onclick="document.querySelector('dialog').showModal()"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3m-3 0h-1m7-7v3m0 3v2"/></svg>分享</button></header>
+<main>
+<div class="hero">
+<svg class="art" viewBox="0 0 360 330" aria-hidden="true">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#cec5f4"/></pattern></defs>
+<circle cx="179" cy="165" r="158" fill="url(#grid)"/>
+<g stroke="#31245e" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+<g transform="rotate(11 186 160)"><path fill="#9a83ff" d="M113 60h170v217l-17-11-17 11-17-11-17 11-17-11-17 11-17-11-17 11-17-11-17 11z"/>
+<path fill="white" d="M101 49h170v217l-17-11-17 11-17-11-17 11-17-11-17 11-17-11-17 11-17-11-17 11z"/>
+<path d="M122 78h72m-72 18h45m-45 112h42m53 0h31m-126 19h82" fill="none" stroke="#bbb4d9" stroke-width="8"/>
+<path d="M228 73h20v20h-20z" fill="#bffa8c"/>
+<path d="M128 120h120" stroke-dasharray="4 11" stroke-width="3"/>
+<path d="M154 150v10m60-10v10m-43 6q13 21 27 0" fill="none" stroke-width="7"/>
+<path d="M136 167h9m79 0h9" stroke="#ff9886" stroke-width="8"/>
+</g><g fill="none" stroke="#6746ea" stroke-width="9"><path d="M65 112V82h30m184 13h26v30M49 207v29h31m200 11h27v-29"/></g>
+<circle fill="#ffc958" cx="95" cy="242" r="53"/><circle fill="#ffde77" cx="89" cy="236" r="49"/>
+<path d="M70 213l19 21 19-21m-19 21v28m-16-26h32m-32 13h32" fill="none" stroke-width="6"/>
+<path d="M57 155l-19-6m32-13-13-17m223 52 25-9" fill="none"/>
+</g></svg>
+<span class="tag" id="version">共享版 · v15.2</span>
+<h1>iCost 截图记账</h1>
+<p>按你的手机系统和使用习惯，选一个版本下载。</p>
+<div id="install">
+<a href="releases/15.2/main.shortcut" download>共享版 · iOS 27 及以上</a>
+<a href="releases/15.2/local.shortcut" download>兼容版 · 本机文件夹</a>
+<a href="releases/15.2/lite.shortcut" download>临时版 · 不保存设置</a>
+</div>
+<small><a download href="icost-offline.zip">下载离线安装包</a> · 包含三个版本和选装入口</small>
+<small>建议在 iPhone 上用 Safari 打开。Mac 模拟测试通过，iPhone 真机待测，请先试用「只预览」。</small>
+</div>
+<a class="feedback" href="https://icost-shot.workspace-299635.chatgpt.site/feedback" rel="noreferrer"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><rect width="44" height="44" rx="14" fill="#efecff"/><path d="M14 11h16q4 0 4 4v11q0 4-4 4h-9l-7 5v-5q-4 0-4-4V15q0-4 4-4Z M16 18h12m-12 6h7" fill="none" stroke="#613ee8" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg><span><strong>问题反馈</strong><small>截图由原站接收。若打不开，请遮住隐私后私信群主。</small></span><em>去原站</em></a>
+<section><h2>第一次使用</h2><div class="steps">
+<article><h3><b>1</b>添加指令</h3><p>先打开 iCost，确认账本和账户全名。下载后在「文件」里点开指令。兼容版添加时点「Shortcuts」，改选「我的 iPhone」里的文件夹。</p></article>
+<article><h3><b>2</b>填好账户</h3><p>首次运行选「在本机设置」，填写和 iCost 完全一致的名称。临时版每次都要填。旧用户请先看下方升级说明。</p></article>
+<article><h3><b>3</b>核对实付</h3><p>打开单笔付款详情再运行，先核对金额、账户和分类。组合支付只记一笔总额。提交后回 iCost 确认实际入账。</p></article>
+</div></section>
+<section id="entry"><h2>一键记账入口 · 选装</h2><article>
+<p>先装好上面的记账指令，再下载同一版本的入口，把操作按钮或轻点背面绑定到入口。以后升级时只装新版记账指令，保留入口即可。</p>
+<div id="entries" class="entrylinks"></div>
+<small>入口会截屏，并把图片交给已安装的同一分支中版本号最高的指令。请保留原名，只安装可信来源的指令。入口不自动下载更新。</small></article></section>
+<section><h2>常见问题</h2><div class="box">
+<details><summary>微信里点不开，怎么办？</summary><p>点右上角的「…」，选择在浏览器打开。也可以复制本页链接，粘贴到 Safari。下载指令文件后，到「文件」的下载目录点开它。</p></details>
+<details><summary>升级后，账本和查重记录怎么保留？</summary><p>已保存的账单仍在 iCost。14.4.1 用户先选「从 iCloud 导入旧版」，再填一次原账本和账户全名。云盘暂时不可用时可先在本机设置，之后到设置补导入旧记录。主版沿用原全局设置，兼容版请选择原来包含「iCost本机」的文件夹。两者的本机数据不自动互通。</p></details>
+<details><summary>金额不对或识别失败怎么办？</summary><p>实付和明细不一致时，指令会停止记账，能算清的差额会显示到分。没读清实付且能确认是单笔成功支出时，可以选「重新截屏」。请让付款详情留在屏幕上。仍有问题时可<a href="https://icost-shot.workspace-299635.chatgpt.site/feedback" rel="noreferrer">提交遮挡过的截图</a>。</p></details>
+<details><summary>点入口后提示找不到指令？</summary><p>确认入口和记账指令属于同一个版本系列。文件名被浏览器改过时，请把记账指令恢复为下方显示的名称。若出现同名冲突，先检查来源。需要回退时，可在高版本名称后加「暂停」。入口只识别 15.2 起的同系列正式版。</p><p id="names"></p></details>
+<details><summary>截图会传到这个网站吗？</summary><p>日常记账不会把截图发到本站。只有在「问题反馈」里主动提交时，本站才会收到你预览的图片和反馈内容。15.2 将你确认的账本、账户、分类、金额和备注交给 iCost。分享时请发送本页链接，避免分享填入个人资料的指令。</p></details>
+</div></section>
+<section><h2>版本记录</h2><div class="box" id="history"></div></section>
+</main>
+<footer><span>用户制作的共享快捷指令 · 非 iCost 官方出品</span><a href="https://icost-shot.workspace-299635.chatgpt.site/feedback" rel="noreferrer">问题反馈</a></footer>
+<dialog aria-labelledby="sharetitle"><h2 id="sharetitle">扫码领取快捷指令</h2><img src="qr.png" alt="领取中心二维码"><button class="primary" id="copy">复制领取链接</button><a download="iCost备用站.png" href="qr.png">保存二维码</a>　<button style="display:inline;width:auto;border:none;padding:3px" onclick="this.closest('dialog').close()">关闭</button></dialog>
+<script src="versions.js"></script>
+<script>
+const current=versions[0], install=document.getElementById('install')
+document.getElementById('version').textContent='共享版  ·  v'+current.version
+function link(label,p,download,style){
+ const a=document.createElement('a');a.textContent=label;a.href=download?p.file:p.link
+ if(download)a.download=p.name
+ a.className=style;return a
+}
+const options={main:['共享版','iOS 27 及以上，记住账户并查重'],local:['兼容版','旧系统可试，本机保存，不用开云盘'],lite:['临时版','偶尔用一次，不保存设置和查重记录']}
+install.replaceChildren()
+for(const p of current.packages){
+ const [title,description]=options[p.key]
+ const row=document.createElement('div'),info=document.createElement('span'),label=document.createElement('strong'),note=document.createElement('small')
+ row.className='edition';label.textContent=title;note.textContent=description
+ info.append(label,note)
+ const a=link('下载',p,true,p.key==='main'?'btn primary':'btn')
+ a.setAttribute('aria-label','下载'+title)
+ row.append(info,a);install.append(row)
+ document.getElementById('names').append(p.name.replace('.shortcut',''),document.createElement('br'))
+ if(p.entry)document.getElementById('entries').append(link(title+'入口',p.entry,true,'btn'))
+}
+for(const v of versions){
+ const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p')
+ s.textContent='v'+v.version+(v===current?'　当前版本':'');p.textContent=v.notes;p.append(document.createElement('br'))
+ for(const f of v.packages)p.append(link('下载'+f.label,f,true,''),'　')
+ if(v.version==='14.4.1'){
+   p.append(link('Apple 添加页',v.packages[0],false,''),'　',link('旧版说明',{file:'guide.txt',name:'使用说明.txt'},true,''))
+   const setup=document.createElement('a');setup.href='setup.html';setup.textContent='离线配置表';p.append('　',setup)
+ }
+ d.append(s,p);document.getElementById('history').append(d)
+}
+document.getElementById('copy').onclick=async e=>{
+ const url=new URL('./',location.href).href
+ try{await navigator.clipboard.writeText(url);e.target.textContent='链接已复制'}catch{prompt('请复制领取链接',url)}
+}
+</script>
+</html>
