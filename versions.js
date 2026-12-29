@@ -1,5 +1,50 @@
 window.versions=[
   {
+    "version": "15.4",
+    "notes": "账本和支出分类可直接从 iCost 点选。主版和兼容版沿用 15.3 的分类记忆和查重记录。找不到原分类时请重新选择。",
+    "packages": [
+      {
+        "key": "main",
+        "name": "iCost截图记账·共享版15.4.shortcut",
+        "label": "共享版",
+        "file": "releases/15.4/main.shortcut",
+        "sha256": "899236b13504dd72d49b5c4648e2119d0b887430f2a381508e884ebf8a1f239d",
+        "link": null,
+        "entry": {
+          "name": "iCost 一键记账·共享版.shortcut",
+          "file": "releases/15.4/main-entry.shortcut",
+          "sha256": "37856ebb57ca99e8a6009fff7eedefc31bcb6755f1cb62198c5609b8562e3e29"
+        }
+      },
+      {
+        "key": "local",
+        "name": "iCost截图记账·兼容版15.4.shortcut",
+        "label": "兼容版",
+        "file": "releases/15.4/local.shortcut",
+        "sha256": "e117cb8f6da15848aeb2f005c0a7f071934339c6658726ab554fa326c9d6f616",
+        "link": null,
+        "entry": {
+          "name": "iCost 一键记账·兼容版.shortcut",
+          "file": "releases/15.4/local-entry.shortcut",
+          "sha256": "cb45a5368ab8c68ca24e01df9622d38e1e9c4bd85cafe55d9a278a0c80f4316b"
+        }
+      },
+      {
+        "key": "lite",
+        "name": "iCost截图记账·临时版15.4.shortcut",
+        "label": "临时版",
+        "file": "releases/15.4/lite.shortcut",
+        "sha256": "b8491cb220cdeb1a70ac55e1ea95d02797471da34acd916f59694a358e4269dd",
+        "link": null,
+        "entry": {
+          "name": "iCost 一键记账·临时版.shortcut",
+          "file": "releases/15.4/lite-entry.shortcut",
+          "sha256": "224450b531f16a54aaf2839805cd19d8f1bb5513426535ab9265026665796393"
+        }
+      }
+    ]
+  },
+  {
     "version": "15.3",
     "notes": "主版和兼容版可按账本记住你改过的分类，也能仅改这笔。没有明确推荐时可从常用分类里选。临时版只改当次。",
     "packages": [
